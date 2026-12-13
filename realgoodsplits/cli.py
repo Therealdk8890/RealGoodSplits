@@ -41,7 +41,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--bit-depth", type=int, default=16, choices=[16, 24],
                    help="Bit depth for WAV/FLAC.")
     p.add_argument("--float32", action="store_true",
-                   help="Write 32-bit float WAV/FLAC (overrides --bit-depth).")
+                   help="Write 32-bit float WAV (overrides --bit-depth).")
     p.add_argument("--device", default="auto",
                    choices=["auto", "cpu", "cuda", "mps"],
                    help="Compute device.")

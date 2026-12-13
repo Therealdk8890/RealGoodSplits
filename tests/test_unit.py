@@ -1,11 +1,26 @@
 """Fast unit tests — no PyTorch/Demucs required."""
 
+import pytest
+
 from realgoodsplits.separator import (
     MODELS,
     MODEL_STEMS,
     StemSeparator,
     collect_audio_files,
 )
+
+
+@pytest.mark.parametrize("output_format", ["flac", ".FLAC", "mp3"])
+def test_float_output_requires_wav_before_loading_model(output_format):
+    separator = StemSeparator(device="cpu")
+    with pytest.raises(ValueError, match="32-bit float output requires WAV"):
+        separator.separate_file("song.wav", "out", output_format=output_format, float32=True)
+
+
+def test_unsupported_format_fails_before_loading_model():
+    separator = StemSeparator(device="cpu")
+    with pytest.raises(ValueError, match="Unsupported output format"):
+        separator.separate_file("song.wav", "out", output_format="invalid")
 
 
 def test_collect_audio_files_filters_and_recurses(tmp_path):

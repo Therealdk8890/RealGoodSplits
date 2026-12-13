@@ -225,13 +225,19 @@ class StemSeparator:
                 of every non-vocal source — i.e. an instrumental / karaoke pair).
             output_format: ``wav`` | ``mp3`` | ``flac``.
             bit_depth: 16 or 24 (WAV/FLAC only).
-            float32: Write 32-bit float WAV/FLAC (overrides ``bit_depth``).
+            float32: Write 32-bit float WAV (overrides ``bit_depth``).
             filename_template: Uses ``{track}``, ``{stem}`` and ``{ext}``.
             progress: Show Demucs' built-in tqdm progress bar (handy for the CLI).
 
         Returns:
             The list of paths that were written.
         """
+        ext = output_format.lower().lstrip(".")
+        if ext not in {"wav", "mp3", "flac"}:
+            raise ValueError(f"Unsupported output format: {output_format}")
+        if float32 and ext != "wav":
+            raise ValueError("32-bit float output requires WAV. For FLAC, choose 16 or 24 bits.")
+
         import torch
         from demucs.apply import apply_model
 
@@ -271,7 +277,6 @@ class StemSeparator:
         out_map = self._select_outputs(separated, stems=stems, two_stems=two_stems)
 
         written: List[Path] = []
-        ext = output_format.lower().lstrip(".")
         track = input_path.stem
         for stem_name, source in out_map.items():
             rel = filename_template.format(track=track, stem=stem_name, ext=ext)

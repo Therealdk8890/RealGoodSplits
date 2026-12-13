@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("torch")
+torch = pytest.importorskip("torch")
 pytest.importorskip("demucs")
 np = pytest.importorskip("numpy")
 sf = pytest.importorskip("soundfile")
@@ -34,6 +34,16 @@ def test_four_stem_separation(tmp_path):
     assert len(written) == 4
     for p in written:
         assert p.exists() and p.stat().st_size > 0
+
+
+@pytest.mark.parametrize("ext, float32, subtype", [("wav", True, "FLOAT"), ("flac", False, "PCM_24")])
+def test_lossless_output_subtypes(tmp_path, ext, float32, subtype):
+    target = tmp_path / f"stem.{ext}"
+    StemSeparator._save(
+        torch.zeros((2, 100)), target, ext=ext, samplerate=44100,
+        mp3_bitrate=320, bit_depth=24, float32=float32,
+    )
+    assert sf.info(target).subtype == subtype
 
 
 def test_two_stem_mp3(tmp_path):
