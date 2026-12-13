@@ -24,7 +24,7 @@ and individual instrument tracks.
 ## ✨ Features
 
 - 🎚️ **High-quality separation** — powered by Demucs v4 (`htdemucs`, `htdemucs_ft`, 6-stem, and MDX models).
-- 🪟 **Built for Windows** — one-click installer, a friendly GUI, and a CI-built standalone `.exe`. Runs great on macOS & Linux too.
+- 🪟 **Built for Windows** — a batch installer, a GUI, and a workflow for packaging a standalone `.exe`. See the pip instructions below for macOS and Linux.
 - 🎤 **Karaoke mode** — one toggle for a clean **Vocals + Instrumental** pair.
 - 🥁 **Pick your stems** — export any subset: vocals, drums, bass, other (plus guitar & piano with the 6-stem model).
 - 📦 **Batch processing** — queue many files (or a whole folder) and walk away.
@@ -54,9 +54,10 @@ The easy way — no command line required:
 > ```
 > then run `install_windows.bat`.
 
-Prefer a prebuilt app? Go to the **[Actions tab](../../actions/workflows/build-windows.yml)**,
-run **“Build Windows app,”** and download the zipped `.exe` artifact — or grab it from
-[**Releases**](../../releases) when one is published.
+Check [Releases](https://github.com/Therealdk8890/RealGoodSplits/releases)
+for a packaged build. If none is available, use the installer above.
+Maintainers with write access can also run the
+[Windows build workflow](.github/workflows/build-windows.yml) to create a zipped executable.
 
 ---
 
